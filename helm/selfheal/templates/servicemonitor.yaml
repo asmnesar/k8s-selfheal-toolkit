@@ -1,0 +1,13 @@
+{{- if and .Values.metrics.enabled .Values.metrics.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "selfheal.fullname" . }}
+spec:
+  selector:
+    matchLabels:
+      app: {{ include "selfheal.fullname" . }}
+  endpoints:
+    - port: metrics
+      interval: 30s
+{{- end }}

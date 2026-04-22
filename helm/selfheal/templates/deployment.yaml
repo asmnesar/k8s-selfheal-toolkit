@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "selfheal.fullname" . }}
+spec:
+  replicas: 1  # see README: no leader election yet, keep this at 1
+  selector:
+    matchLabels:
+      app: {{ include "selfheal.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "selfheal.fullname" . }}
+    spec:
+      serviceAccountName: {{ include "selfheal.fullname" . }}
+      containers:
+        - name: controller
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: WATCH_NAMESPACE
+              value: {{ .Values.watchNamespace | quote }}
+            - name: MAX_ATTEMPTS_PER_HOUR
+              value: {{ .Values.rateLimits.maxAttemptsPerHour | quote }}
+          ports:
+            - containerPort: 8080
+              name: metrics
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

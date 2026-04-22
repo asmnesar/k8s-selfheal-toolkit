@@ -1,0 +1,24 @@
+image:
+  repository: ghcr.io/example/selfheal-controller
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+# Empty = watch all namespaces. Set to restrict blast radius while
+# evaluating this in a new cluster.
+watchNamespace: ""
+
+rateLimits:
+  maxAttemptsPerHour: 3
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: false  # flip on if the Prometheus Operator CRDs are installed

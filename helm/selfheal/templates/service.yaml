@@ -1,0 +1,15 @@
+{{- if .Values.metrics.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "selfheal.fullname" . }}-metrics
+  labels:
+    app: {{ include "selfheal.fullname" . }}
+spec:
+  selector:
+    app: {{ include "selfheal.fullname" . }}
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: 8080
+{{- end }}
