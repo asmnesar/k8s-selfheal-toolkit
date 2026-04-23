@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selfheal-controller
+  namespace: kube-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: selfheal-controller }
+  template:
+    metadata:
+      labels: { app: selfheal-controller }
+    spec:
+      serviceAccountName: selfheal-controller
+      containers:
+        - name: controller
+          image: ghcr.io/example/selfheal-controller:0.2.0
+          ports:
+            - containerPort: 8080

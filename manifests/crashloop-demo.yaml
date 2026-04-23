@@ -1,0 +1,19 @@
+# Intentionally crash-loops (exits 1 immediately) so you can watch the
+# controller detect + remediate it end to end on a local kind cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-demo
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: crashloop-demo }
+  template:
+    metadata:
+      labels: { app: crashloop-demo }
+    spec:
+      containers:
+        - name: demo
+          image: busybox
+          command: ["sh", "-c", "echo 'simulating a crash'; exit 1"]
