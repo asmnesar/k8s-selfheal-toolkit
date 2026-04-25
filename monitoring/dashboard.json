@@ -1,0 +1,20 @@
+{
+  "title": "Self-Heal Controller",
+  "panels": [
+    {
+      "title": "Remediations per namespace",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(rate(selfheal_remediation_total[5m])) by (namespace)" }]
+    },
+    {
+      "title": "Suppressed (rate-limited) remediations",
+      "type": "timeseries",
+      "targets": [{ "expr": "sum(rate(selfheal_remediation_suppressed_total[5m])) by (namespace)" }]
+    },
+    {
+      "title": "Remediations by reason",
+      "type": "piechart",
+      "targets": [{ "expr": "sum(increase(selfheal_remediation_total[24h])) by (reason)" }]
+    }
+  ]
+}

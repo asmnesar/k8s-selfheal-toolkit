@@ -1,0 +1,24 @@
+groups:
+  - name: selfheal.rules
+    rules:
+      - alert: SelfHealHighSuppressionRate
+        expr: rate(selfheal_remediation_suppressed_total[15m]) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "selfheal-controller is suppressing remediations frequently"
+          description: >
+            A workload is hitting its remediation rate limit repeatedly.
+            This usually means restarting it isn't fixing the underlying
+            issue — needs a human to look, not more auto-restarts.
+
+      - alert: SelfHealRemediationSpike
+        expr: increase(selfheal_remediation_total[1h]) > 20
+        labels:
+          severity: warning
+        annotations:
+          summary: "Unusually high number of self-heal remediations in the last hour"
+          description: >
+            Could indicate a cluster-wide issue (node problem, DNS,
+            registry outage) causing many workloads to crash-loop at once.
